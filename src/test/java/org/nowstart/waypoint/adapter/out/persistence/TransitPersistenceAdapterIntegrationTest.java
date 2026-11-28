@@ -11,9 +11,12 @@ import org.nowstart.waypoint.application.port.out.LoadTagoRoutePort;
 import org.nowstart.waypoint.application.port.out.LoadTransitDataPort;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringBootConfiguration;
-import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
+import org.springframework.boot.autoconfigure.ImportAutoConfiguration;
+import org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration;
+import org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration;
 import org.springframework.boot.persistence.autoconfigure.EntityScan;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.transaction.autoconfigure.TransactionAutoConfiguration;
 import org.springframework.context.annotation.Import;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
@@ -49,7 +52,11 @@ class TransitPersistenceAdapterIntegrationTest {
     private RouteStopJpaRepository routeStopRepository;
 
     @SpringBootConfiguration
-    @EnableAutoConfiguration
+    @ImportAutoConfiguration({
+            DataSourceAutoConfiguration.class,
+            HibernateJpaAutoConfiguration.class,
+            TransactionAutoConfiguration.class
+    })
     @EntityScan(basePackageClasses = BusRouteEntity.class)
     @EnableJpaRepositories(basePackageClasses = BusRouteJpaRepository.class)
     @Import(TransitPersistenceAdapter.class)
